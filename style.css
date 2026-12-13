@@ -1,0 +1,113 @@
+/* Tu Reloj Checador · sitio v1.0 · 13 dic 2026
+   Idea: la "tarjeta de checadas" como pieza memorable; todo lo demás, sobrio.
+   Colores del logotipo A: azul #0B4F6C y verde #1FA463 (el verde oscuro #177F4B se usa en botones y ligas por contraste). */
+@font-face{font-family:"Inter";src:url("fonts/inter-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-extrabold.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--azul:#0B4F6C;--azul-osc:#083A50;--verde:#1FA463;--verde-txt:#177F4B;--tinta:#17252D;--gris:#4A5A62;
+--papel:#F2F6F7;--linea:#D3DDE1;--aviso:#FFF6D6;--r:8px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--tinta);background:#fff}
+a{color:var(--verde-txt);text-underline-offset:.15em}
+a:hover{color:var(--azul)}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+p,li{max-width:68ch}
+h1,h2,h3{line-height:1.2;color:var(--azul-osc);margin:0 0 .6em}
+h1{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:800;letter-spacing:-.022em;max-width:24ch}
+h2{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.15rem;font-weight:600}
+/* Encabezado */
+header.top{background:#fff;border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap;padding-top:.7rem;padding-bottom:.7rem}
+.brand img{height:34px;width:auto;display:block}
+header nav{flex:1}
+header nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+header nav a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:.95rem}
+header nav a:hover{color:var(--verde-txt);text-decoration:underline}
+.btn{display:inline-block;background:var(--verde-txt);color:#fff;text-decoration:none;font-weight:600;padding:.7rem 1.15rem;border-radius:var(--r);border:0;font:inherit;font-weight:600;cursor:pointer;line-height:1.25}
+.btn:hover{background:var(--azul);color:#fff}
+.btn.sec{background:#fff;color:var(--azul);box-shadow:inset 0 0 0 2px var(--azul)}
+.btn.sec:hover{background:var(--azul);color:#fff}
+/* Cabeza de página */
+.page-head{background:var(--papel);border-bottom:1px solid var(--linea);padding:3rem 0 2.5rem}
+.answer{font-size:1.2rem;color:var(--tinta);margin:0 0 1rem}
+.updated{font-size:.9rem;color:var(--gris);margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.hero-botones{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0 1rem}
+/* La tarjeta de checadas */
+.tarjeta{background:#fff;border:2px solid var(--azul);border-radius:12px;padding:1.25rem 1.4rem 1rem;font-variant-numeric:tabular-nums}
+.tarjeta-tit{margin:0 0 .2rem;font-weight:800;color:var(--azul-osc)}
+.tarjeta-sub{margin:0 0 .9rem;font-size:.9rem;color:var(--gris)}
+.tarjeta ol{list-style:none;margin:0;padding:0}
+.tarjeta li{display:grid;grid-template-columns:1.6rem 1fr auto;align-items:center;gap:.5rem;padding:.55rem 0;border-top:1px dashed var(--linea);max-width:none}
+.tarjeta li::before{content:"";width:1.15rem;height:1.15rem;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.tarjeta time{font-weight:800;font-size:1.25rem;color:var(--azul-osc)}
+.tarjeta-pie{margin:.8rem 0 0;padding-top:.7rem;border-top:2px solid var(--azul);font-size:.95rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:none}
+/* Bandas */
+.band{padding:3rem 0;border-bottom:1px solid var(--linea)}
+main .band:nth-of-type(odd){background:var(--papel)}
+main .band.cta{background:var(--azul);border:0}
+.band.cta p{margin:0}
+.band.cta .btn{background:#fff;color:var(--azul-osc)}
+.band.cta .btn:hover{background:var(--verde);color:#fff}
+.faq h3{margin-top:1.6rem}
+.faq p{color:var(--tinta)}
+/* Pasos */
+ol.pasos{list-style:none;padding:0;margin:0 0 1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;counter-reset:paso}
+ol.pasos li{counter-increment:paso;max-width:none}
+ol.pasos li::before{content:counter(paso);display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;margin-bottom:.6rem}
+/* Cuenta regresiva */
+.cuenta{border-left:6px solid var(--verde);background:#fff;padding:1rem 1.25rem;margin:0 0 1.25rem;border-radius:0 var(--r) var(--r) 0;max-width:46rem}
+.cuenta-num{margin:0;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.cuenta-num .num{font-size:3rem;font-weight:800;color:var(--azul);line-height:1}
+.cuenta-txt{font-size:1.15rem;font-weight:600;color:var(--azul-osc)}
+.cuenta-nota{margin:.5rem 0 0;font-size:.95rem;color:var(--gris)}
+/* Dos columnas */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.dos ul{padding-left:1.2rem}
+/* Tablas */
+table{width:100%;border-collapse:collapse;margin:0 0 1.25rem;font-variant-numeric:tabular-nums;background:#fff}
+caption{text-align:left;font-weight:600;color:var(--azul-osc);padding:0 0 .5rem}
+th,td{padding:.6rem .75rem;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+thead th{background:var(--azul);color:#fff;font-weight:600;border-bottom:0}
+tbody tr:nth-child(even){background:#F8FAFB}
+tfoot th,tfoot td{font-weight:800;border-top:2px solid var(--azul)}
+td.num{text-align:right;white-space:nowrap}
+table.precios{max-width:54rem}
+table.precios td.num{font-weight:800;font-size:1.1rem;color:var(--azul-osc)}
+.nota{font-size:.92rem;color:var(--gris)}
+.proximo{display:inline-block;background:#fff;border:1px dashed var(--azul);border-radius:var(--r);padding:.45rem .8rem;font-size:.95rem;color:var(--azul-osc)}
+/* Autodiagnóstico */
+.auto-lista{padding-left:1.4rem}
+.auto-lista li{margin:0 0 .9rem}
+.auto fieldset{border:0;padding:0;margin:0}
+.auto legend{font-weight:600;padding:0;margin-bottom:.3rem}
+.auto label{display:inline-flex;align-items:center;gap:.35rem;margin-right:1.2rem;padding:.25rem 0;cursor:pointer}
+.auto input{width:1.15rem;height:1.15rem;accent-color:var(--verde-txt)}
+.auto-resultado{background:#fff;border:2px solid var(--azul);border-radius:var(--r);padding:1rem 1.25rem;max-width:46rem}
+.auto-resultado p{margin:.3rem 0}
+.auto-resultado .marcador{font-size:2.2rem;font-weight:800;color:var(--azul);font-variant-numeric:tabular-nums}
+/* Pie */
+footer{background:var(--azul-osc);color:#E4EEF2;padding:2.25rem 0 2.5rem;font-size:.95rem}
+footer a{color:#fff}
+footer strong{color:#fff}
+footer ul{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+/* Celular */
+@media (max-width:820px){
+ .hero,.dos,ol.pasos{grid-template-columns:1fr}
+ .page-head{padding:2rem 0 1.75rem}
+ .band{padding:2.25rem 0}
+ header.top .wrap{justify-content:space-between}
+ .brand img{height:28px}
+ header .btn{padding:.5rem .8rem;font-size:.92rem}
+ h1{font-size:1.75rem}
+ .answer{font-size:1.08rem}
+ header nav{order:3;flex-basis:100%}
+ header nav a{font-size:.9rem}
+ header.top{position:static}
+ table{display:block;overflow-x:auto;white-space:normal}
+ table.precios th,table.precios td{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
