@@ -1,0 +1,39 @@
+name: Avisar a IndexNow
+
+# Se corre a mano después de subir una versión nueva del sitio al servidor.
+# Avisa a Bing (y a los demás buscadores que usan IndexNow) qué páginas cambiaron.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    name: Avisar las páginas del sitemap
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar que la llave ya esté en el sitio publicado
+        run: |
+          KEY=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
+          test -n "$KEY"
+          echo "KEY=$KEY" >> "$GITHUB_ENV"
+          curl -fsS "https://turelojchecador.com/$KEY.txt" | grep -qx "$KEY"
+          echo "La llave está publicada en https://turelojchecador.com/$KEY.txt"
+
+      - name: Avisar a IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          key = os.environ["KEY"]
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
+          body = json.dumps({"host": "turelojchecador.com", "key": key,
+                             "keyLocation": f"https://turelojchecador.com/{key}.txt",
+                             "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req) as r:
+              print(f"Respuesta {r.status}: {len(urls)} páginas avisadas")
+          PY
